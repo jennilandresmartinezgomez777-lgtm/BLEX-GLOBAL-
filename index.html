@@ -1023,6 +1023,7 @@ img{max-width:100%}
   // Mientras esté vacío, el botón no hace nada.
   var WA={jennil:'573155277434',natalia:'573017662487'};
   [].forEach.call(document.querySelectorAll('.wa'),function(a){
+    if(WA[a.dataset.wa]){a.removeAttribute('aria-disabled');a.setAttribute('aria-label','Escribir por WhatsApp')}
     a.addEventListener('click',function(e){
       var n=WA[a.dataset.wa];
       if(!n){e.preventDefault();return}
