@@ -1022,19 +1022,20 @@ img{max-width:100%}
   // WhatsApp de cada asesor. Pegar aquí el número con indicativo y solo dígitos (ej. 573001234567).
   // Mientras esté vacío, el botón no hace nada.
   var WA={jennil:'573155277434',natalia:'573017662487'};
-  [].forEach.call(document.querySelectorAll('.wa'),function(a){
-    if(WA[a.dataset.wa]){a.removeAttribute('aria-disabled');a.setAttribute('aria-label','Escribir por WhatsApp')}
-    a.addEventListener('click',function(e){
-      var n=WA[a.dataset.wa];
-      if(!n){e.preventDefault();return}
-      var c=$('pkChosen'),msg='Hola, quiero más información sobre BLEX Global Investments.'+(c&&!c.hidden?' '+c.textContent+'.':'');
+  var chosenPkg='';
+  function waLinks(){
+    var msg='Hola, quiero más información sobre BLEX Global Investments.'+(chosenPkg?' Me interesa el '+chosenPkg+'.':'');
+    [].forEach.call(document.querySelectorAll('.wa'),function(a){
+      var n=WA[a.dataset.wa];if(!n)return;
       a.href='https://wa.me/'+n+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener noreferrer';
+      a.removeAttribute('aria-disabled');a.setAttribute('aria-label','Escribir por WhatsApp');
     });
-  });
+  }
+  waLinks();
 
-  // Botones "Elegir este paquete": llevan a contacto y dejan anotado el paquete elegido
+  // Botones "Elegir este paquete": llevan a contacto, dejan anotado el paquete elegido y lo agregan al mensaje de WhatsApp
   [].forEach.call(document.querySelectorAll('.pk-btn'),function(a){
-    a.addEventListener('click',function(){var c=$('pkChosen');if(c){c.textContent='Elegiste: '+a.dataset.pkg;c.hidden=false}});
+    a.addEventListener('click',function(){var c=$('pkChosen');chosenPkg=a.dataset.pkg;if(c){c.textContent='Elegiste: '+chosenPkg;c.hidden=false}waLinks()});
   });
 
   // Simulador de un año: ganancia con o sin reinversión, o año en rojo con colchón anual
