@@ -314,6 +314,8 @@ main{position:relative;z-index:1}
 .rate small{font-size:.3em;letter-spacing:.04em;color:var(--muted);font-weight:600;margin-left:6px}
 .rn{color:var(--muted);font-size:14px;margin:12px 0 26px}
 .pkc .rate{margin-bottom:22px}
+.pkc .rate.alpha{font-size:clamp(40px,5vw,56px);line-height:1.05;letter-spacing:-.01em;margin-bottom:6px}
+.alpha-note{font-size:14px;color:var(--muted);margin:0 0 18px}
 .kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid rgba(255,255,255,.09);padding:14px 0}
 .kv span{color:var(--muted)}
 .kv b{font-family:var(--fd);font-size:19px;color:var(--white);font-weight:600;white-space:nowrap}
@@ -531,6 +533,8 @@ footer .fb{font-size:12px;font-family:'Cinzel','Trajan Pro',Georgia,serif;font-s
   .pk-top{margin-bottom:12px}
   .rate{font-size:clamp(46px,14vw,56px)}
   .pkc .rate{margin-bottom:12px}
+  .pkc .rate.alpha{font-size:clamp(34px,10vw,42px);margin-bottom:4px}
+  .alpha-note{font-size:13px;margin-bottom:12px}
   .kv{padding:9px 0}
   .kv span{font-size:14px}
   .kv b{font-size:16px}
@@ -782,16 +786,18 @@ img{max-width:100%}
       </article>
       <article class="glass hover pkc reveal k2">
         <div class="pk-top"><p class="tag">Paquete 3</p><span class="pill">Desde 12 meses</span></div>
-        <p class="rate"><span class="g"><span data-count="8">8</span> %</span><small>E.A.</small></p>
+        <p class="rate alpha"><span class="g">BLEX Alpha</span></p>
+        <p class="alpha-note">Participación activa en la bolsa</p>
+        <div class="kv"><span>Rendimiento</span><b>8 % + 60/40</b></div>
         <div class="kv"><span>Plazo mínimo</span><b>12 meses</b></div>
         <div class="kv"><span>Entradas y salidas</span><b>Corte anual</b></div>
         <label class="p3t"><input type="checkbox" id="p3On"><span>Simular este paquete</span></label>
         <label class="p3t p3t2"><input type="checkbox" id="p3ProtOn"><span>Ver protecciones</span></label>
-        <a class="btn p pk-btn" href="#contacto" data-pkg="Paquete 3 · 8 % E.A. · plazo mínimo de 12 meses">Elegir este paquete</a>
+        <a class="btn p pk-btn" href="#contacto" data-pkg="BLEX Alpha · 8 % + 60/40 · plazo mínimo de 12 meses">Elegir este paquete</a>
       </article>
 
       <div class="glass calc p3sim" id="p3Sim" hidden>
-        <h3>Simula el Paquete 3</h3>
+        <h3>Simula BLEX Alpha</h3>
         <label class="lbl" for="p3Cap" style="margin-top:18px">Capital (USD)</label>
         <input type="number" id="p3Cap" value="10000" min="500" step="500">
         <div class="scen">
@@ -807,7 +813,7 @@ img{max-width:100%}
       </div>
 
       <div class="glass prot" id="p3Prot" hidden>
-        <h3>Protecciones para el inversionista <em>Paquete 3</em></h3>
+        <h3>Protecciones para el inversionista <em>BLEX Alpha</em></h3>
         <ul>
           <li><b>Primero el 8 % para ti.</b> De la ganancia del año, primero se separa el 8 % para el inversionista. Sobre la ganancia restante se reparte 60 / 40: 60 % para el inversionista y 40 % para el gestor.</li>
           <li><b>Ganancias anuales no garantizadas.</b> El 8 % es un objetivo, no una garantía: el año puede cerrar con menos ganancia o en pérdida.</li>
