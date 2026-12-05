@@ -320,6 +320,7 @@ main{position:relative;z-index:1}
 .kv em{font-style:italic;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(228,199,127,.35);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}
 .pk-btn{display:flex;width:100%;margin-top:22px;padding:15px 22px}
 .p3t{display:flex;align-items:center;gap:10px;margin-top:18px;cursor:pointer;font-size:15px;color:var(--text);user-select:none}
+.p3t2{margin-top:10px}
 .p3t input{width:20px;height:20px;margin:0;accent-color:var(--gold2);cursor:pointer;flex:none}
 .p3sim,.prot{grid-column:1/-1}
 .p3sim{margin-top:0}
@@ -330,7 +331,7 @@ main{position:relative;z-index:1}
 .prot li{font-size:14px;line-height:1.5;color:var(--muted);padding-left:16px;position:relative}
 .prot li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--gold2)}
 .prot li b{color:var(--white);font-weight:600}
-@media (max-width:760px){.prot{padding:18px 16px}.prot ul{gap:10px}.prot li{font-size:13px}.p3t{margin-top:12px}}
+@media (max-width:760px){.prot{padding:18px 16px}.prot ul{gap:10px}.prot li{font-size:13px}.p3t{margin-top:12px}.p3t2{margin-top:8px}}
 .chosen{margin-top:26px;padding:12px 20px;border-radius:99px;border:1px solid rgba(228,199,127,.45);background:rgba(201,162,77,.1);color:var(--gold);font-family:var(--fd);font-weight:600;font-size:15px}
 
 /* Simulador */
@@ -785,6 +786,7 @@ img{max-width:100%}
         <div class="kv"><span>Plazo mínimo</span><b>12 meses</b></div>
         <div class="kv"><span>Entradas y salidas</span><b>Corte anual</b></div>
         <label class="p3t"><input type="checkbox" id="p3On"><span>Simular este paquete</span></label>
+        <label class="p3t p3t2"><input type="checkbox" id="p3ProtOn"><span>Ver protecciones</span></label>
         <a class="btn p pk-btn" href="#contacto" data-pkg="Paquete 3 · 8 % E.A. · plazo mínimo de 12 meses">Elegir este paquete</a>
       </article>
 
@@ -804,7 +806,7 @@ img{max-width:100%}
         </div>
       </div>
 
-      <div class="glass prot reveal">
+      <div class="glass prot" id="p3Prot" hidden>
         <h3>Protecciones para el inversionista <em>Paquete 3</em></h3>
         <ul>
           <li><b>Primero se recupera, después se cobra.</b> Si un año cierra en pérdida, el gestor no cobra su 40 % hasta que tu capital se haya recuperado por completo.</li>
@@ -1108,6 +1110,7 @@ img{max-width:100%}
       }
     }
     on.addEventListener('change',function(){box.hidden=!on.checked;if(on.checked){calc3();box.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+    var po=$('p3ProtOn'),pb=$('p3Prot');if(po&&pb)po.addEventListener('change',function(){pb.hidden=!po.checked;if(po.checked)pb.scrollIntoView({behavior:'smooth',block:'nearest'})});
     $('p3Cap').addEventListener('input',calc3);$('p3R').addEventListener('input',calc3);calc3();
   })();
 
