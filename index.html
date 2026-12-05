@@ -795,8 +795,8 @@ img{max-width:100%}
         <label class="lbl" for="p3Cap" style="margin-top:18px">Capital (USD)</label>
         <input type="number" id="p3Cap" value="10000" min="500" step="500">
         <div class="scen">
-          <div class="lossrow"><label class="lbl" for="p3R">Rendimiento del portafolio en el año</label><b id="p3Out">+8 %</b></div>
-          <input type="range" id="p3R" min="-15" max="8" step="1" value="8">
+          <div class="lossrow"><label class="lbl" for="p3R">Rendimiento del portafolio en el año</label><b id="p3Out">+20 %</b></div>
+          <input type="range" id="p3R" min="-15" max="40" step="1" value="20">
         </div>
         <div class="res" style="margin-top:20px">
           <div class="rb" id="p3b1"><span id="p3l1"></span><b id="p3v1"></b></div>
@@ -1092,7 +1092,7 @@ img{max-width:100%}
     a.addEventListener('click',function(){var c=$('pkChosen');chosenPkg=a.dataset.pkg;if(c){c.textContent='Elegiste: '+chosenPkg;c.hidden=false}waLinks()});
   });
 
-  // Simulador del Paquete 3 (se despliega con la casilla): el gestor cobra el 40 % de la ganancia; en pérdida no cobra
+  // Simulador del Paquete 3 (se despliega con la casilla): primero el 8 % para el inversionista; lo que pase del 8 % se reparte 60 % inversionista / 40 % gestor; en pérdida el gestor no cobra
   (function(){
     var on=$('p3On'),box=$('p3Sim');if(!on||!box)return;
     function m(n){return (n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('es-CO')}
@@ -1101,10 +1101,11 @@ img{max-width:100%}
       var cap=Math.max(0,+$('p3Cap').value||0),r=+$('p3R').value,g=cap*r/100;
       $('p3Out').textContent=(r>0?'+':r<0?'−':'')+Math.abs(r)+' %';$('p3Out').style.color=r<0?'var(--neg)':'var(--white)';
       if(r>=0){
+        var h=Math.min(g,cap*.08),x=g-h,tu=h+x*.6;
         set(1,'Ganancia del portafolio','+'+m(g));
-        set(2,'Participación del gestor (40 %)',m(-g*.4));
-        set(3,'Tu ganancia (60 %)','+'+m(g*.6),'cov');
-        set(4,'Capital al final del año',m(cap+g*.6));
+        set(2,'Gestor: 40 % de lo que pasa del 8 %',m(-x*.4));
+        set(3,'Tu ganancia: 8 % + 60 % de lo que pasa del 8 %','+'+m(tu),'cov');
+        set(4,'Capital al final del año',m(cap+tu));
       }else{
         set(1,'Resultado del portafolio',m(g),'neg');
         set(2,'Participación del gestor','$0');
