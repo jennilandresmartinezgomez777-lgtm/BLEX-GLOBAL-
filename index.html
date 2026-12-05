@@ -319,6 +319,18 @@ main{position:relative;z-index:1}
 .kv b{font-family:var(--fd);font-size:19px;color:var(--white);font-weight:600;white-space:nowrap}
 .kv em{font-style:italic;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(228,199,127,.35);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}
 .pk-btn{display:flex;width:100%;margin-top:22px;padding:15px 22px}
+.p3t{display:flex;align-items:center;gap:10px;margin-top:18px;cursor:pointer;font-size:15px;color:var(--text);user-select:none}
+.p3t input{width:20px;height:20px;margin:0;accent-color:var(--gold2);cursor:pointer;flex:none}
+.p3sim,.prot{grid-column:1/-1}
+.p3sim{margin-top:0}
+.prot{padding:clamp(20px,3vw,34px)}
+.prot h3{font-size:clamp(19px,2.2vw,24px);font-weight:600;margin:0 0 14px}
+.prot h3 em{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(228,199,127,.35);border-radius:99px;padding:3px 9px;margin-left:8px;vertical-align:3px}
+.prot ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 28px}
+.prot li{font-size:14px;line-height:1.5;color:var(--muted);padding-left:16px;position:relative}
+.prot li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--gold2)}
+.prot li b{color:var(--white);font-weight:600}
+@media (max-width:760px){.prot{padding:18px 16px}.prot ul{gap:10px}.prot li{font-size:13px}.p3t{margin-top:12px}}
 .chosen{margin-top:26px;padding:12px 20px;border-radius:99px;border:1px solid rgba(228,199,127,.45);background:rgba(201,162,77,.1);color:var(--gold);font-family:var(--fd);font-weight:600;font-size:15px}
 
 /* Simulador */
@@ -767,6 +779,43 @@ img{max-width:100%}
         <div class="kv"><span>Colchón de respaldo <em>anual</em></span><b>20 %</b></div>
         <a class="btn p pk-btn" href="#contacto" data-pkg="Paquete 2 · 35 % E.A. · plazo mínimo de 12 meses">Elegir este paquete</a>
       </article>
+      <article class="glass hover pkc reveal k2">
+        <div class="pk-top"><p class="tag">Paquete 3</p><span class="pill">Corte anual</span></div>
+        <p class="rate"><span class="g"><span data-count="8">8</span> %</span><small>E.A.</small></p>
+        <div class="kv"><span>Entradas y salidas</span><b>Corte anual</b></div>
+        <div class="kv"><span>Aviso para salir</span><b>30 días</b></div>
+        <div class="kv"><span>Participación del gestor</span><b>40 % de la ganancia</b></div>
+        <div class="kv"><span>Límite de pérdida <em>anual</em></span><b>15 %</b></div>
+        <label class="p3t"><input type="checkbox" id="p3On"><span>Simular este paquete</span></label>
+        <a class="btn p pk-btn" href="#contacto" data-pkg="Paquete 3 · objetivo 8 % E.A. · corte anual">Elegir este paquete</a>
+      </article>
+
+      <div class="glass calc p3sim" id="p3Sim" hidden>
+        <h3>Simula el Paquete 3</h3>
+        <label class="lbl" for="p3Cap" style="margin-top:18px">Capital (USD)</label>
+        <input type="number" id="p3Cap" value="10000" min="500" step="500">
+        <div class="scen">
+          <div class="lossrow"><label class="lbl" for="p3R">Rendimiento del portafolio en el año</label><b id="p3Out">+8 %</b></div>
+          <input type="range" id="p3R" min="-15" max="8" step="1" value="8">
+        </div>
+        <div class="res" style="margin-top:20px">
+          <div class="rb" id="p3b1"><span id="p3l1"></span><b id="p3v1"></b></div>
+          <div class="rb" id="p3b2"><span id="p3l2"></span><b id="p3v2"></b></div>
+          <div class="rb cov" id="p3b3"><span id="p3l3"></span><b id="p3v3"></b></div>
+          <div class="rb" id="p3b4"><span id="p3l4"></span><b id="p3v4"></b></div>
+        </div>
+      </div>
+
+      <div class="glass prot reveal">
+        <h3>Protecciones para el inversionista <em>Paquete 3</em></h3>
+        <ul>
+          <li><b>Primero se recupera, después se cobra.</b> Si un año cierra en pérdida, el gestor no cobra su 40 % hasta que tu capital se haya recuperado por completo.</li>
+          <li><b>Entradas y salidas ordenadas.</b> Entras o sales solo en el corte anual, avisando con 30 días de anticipación. Así los movimientos de otros socios a mitad de año no afectan tu capital.</li>
+          <li><b>Gestión de riesgo estricta.</b> Riesgo máximo por operación: 1 % de la cuenta. Límite de pérdida anual: 15 %; si se alcanza, el trading se pausa y se revisa la estrategia. Nunca se aumenta el riesgo para alcanzar el 8 %.</li>
+          <li><b>El gestor también invierte.</b> Tiene su propio capital dentro del fondo, en las mismas condiciones que tú.</li>
+          <li><b>Reportes claros.</b> Cada mes recibes un reporte con tu saldo, rendimiento, drawdown y retiros, y al cierre del año, una carta anual.</li>
+        </ul>
+      </div>
     </div>
 
     <div class="glass calc reveal" id="simulador">
@@ -1039,6 +1088,30 @@ img{max-width:100%}
   [].forEach.call(document.querySelectorAll('.pk-btn'),function(a){
     a.addEventListener('click',function(){var c=$('pkChosen');chosenPkg=a.dataset.pkg;if(c){c.textContent='Elegiste: '+chosenPkg;c.hidden=false}waLinks()});
   });
+
+  // Simulador del Paquete 3 (se despliega con la casilla): el gestor cobra el 40 % de la ganancia; en pérdida no cobra
+  (function(){
+    var on=$('p3On'),box=$('p3Sim');if(!on||!box)return;
+    function m(n){return (n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('es-CO')}
+    function set(i,l,v,c){$('p3l'+i).textContent=l;$('p3v'+i).textContent=v;$('p3b'+i).className='rb'+(c?' '+c:'')}
+    function calc3(){
+      var cap=Math.max(0,+$('p3Cap').value||0),r=+$('p3R').value,g=cap*r/100;
+      $('p3Out').textContent=(r>0?'+':r<0?'−':'')+Math.abs(r)+' %';$('p3Out').style.color=r<0?'var(--neg)':'var(--white)';
+      if(r>=0){
+        set(1,'Ganancia del portafolio','+'+m(g));
+        set(2,'Participación del gestor (40 %)',m(-g*.4));
+        set(3,'Tu ganancia (60 %)','+'+m(g*.6),'cov');
+        set(4,'Capital al final del año',m(cap+g*.6));
+      }else{
+        set(1,'Resultado del portafolio',m(g),'neg');
+        set(2,'Participación del gestor','$0');
+        set(3,'Por recuperar antes de que el gestor cobre',m(-g),'cov');
+        set(4,'Capital al final del año',m(cap+g));
+      }
+    }
+    on.addEventListener('change',function(){box.hidden=!on.checked;if(on.checked){calc3();box.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+    $('p3Cap').addEventListener('input',calc3);$('p3R').addEventListener('input',calc3);calc3();
+  })();
 
   // Simulador de un año: ganancia con o sin reinversión, o año en rojo con colchón anual
   var PK={1:{obj:20,n:4,cush:.30,plazo:'6 meses',reinv:'cada 3 meses',cut:'3 meses'},2:{obj:35,n:2,cush:.20,plazo:'12 meses',reinv:'cada 6 meses',cut:'6 meses'}};
