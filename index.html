@@ -324,6 +324,9 @@ main{position:relative;z-index:1}
 .p3t{display:flex;align-items:center;gap:10px;margin-top:18px;cursor:pointer;font-size:15px;color:var(--text);user-select:none}
 .p3t2{margin-top:10px}
 .p3t input{width:20px;height:20px;margin:0;accent-color:var(--gold2);cursor:pointer;flex:none}
+.simt{display:flex;align-items:center;gap:12px;margin-top:22px;padding:16px 22px;cursor:pointer;font-family:var(--fd);font-weight:600;font-size:16px;color:var(--white);user-select:none;scroll-margin-top:90px}
+.simt input{width:20px;height:20px;margin:0;accent-color:var(--gold2);cursor:pointer;flex:none}
+#simBox{margin-top:14px}
 .p3sim,.prot{grid-column:1/-1}
 .p3sim{margin-top:0}
 .prot{padding:clamp(20px,3vw,34px)}
@@ -827,7 +830,8 @@ img{max-width:100%}
       </div>
     </div>
 
-    <div class="glass calc reveal" id="simulador">
+    <label class="glass simt reveal" id="simulador"><input type="checkbox" id="simOn"><span>Simular Paquete 1 o Paquete 2</span></label>
+    <div class="glass calc" id="simBox" hidden>
       <h3>Simula tu caso</h3>
       <p>Elige tu paquete y tu capital. Abajo mueves el escenario para ver cómo cambia un año de ganancia o un año en rojo.</p>
       <div class="cs">
@@ -1097,6 +1101,15 @@ img{max-width:100%}
   [].forEach.call(document.querySelectorAll('.pk-btn'),function(a){
     a.addEventListener('click',function(){var c=$('pkChosen');chosenPkg=a.dataset.pkg;if(c){c.textContent='Elegiste: '+chosenPkg;c.hidden=false}waLinks()});
   });
+
+  // Simulador de los Paquetes 1 y 2: oculto hasta marcar la casilla; los enlaces a #simulador lo abren
+  (function(){
+    var on=$('simOn'),box=$('simBox');if(!on||!box)return;
+    function show(v){on.checked=v;box.hidden=!v}
+    on.addEventListener('change',function(){show(on.checked);if(on.checked)box.scrollIntoView({behavior:'smooth',block:'nearest'})});
+    [].forEach.call(document.querySelectorAll('a[href="#simulador"]'),function(a){a.addEventListener('click',function(){show(true)})});
+    if(location.hash==='#simulador')show(true);
+  })();
 
   // Simulador del Paquete 3 (se despliega con la casilla): primero el 8 % para el inversionista; lo que pase del 8 % se reparte 60 % inversionista / 40 % gestor; en pérdida el gestor no cobra
   (function(){
